@@ -2,7 +2,28 @@
 
 ### Hi, I’m Gamila ♡
 
-I work in **business and data analytics**. I build market research agents, multidimensional tables and AI dashboards. I’m especially interested in the point where growth and profitability diverge.
+I work in **commercial analytics and consumer goods supply chains**. My experience spans frontline delivery and warehouse operations, apparel fulfillment proposals, market research and business support. I build research assistants, multidimensional tables and dashboards to help teams evaluate commercial decisions.
+
+## Supply Chain Decision Lab　♡
+
+**Can one extra case change a fleet investment decision?** At 240 cases a day, the staffed route wins in this simulation. At 241, a second vehicle enters the calculation. Before approving automation, I would ask for the price of outsourcing that extra case.
+
+[**Open the interactive lab →**](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html)　 [Field guide](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/PLAYBOOK.md)　 [Reusable AI review skill](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/skills/supply-chain-review/SKILL.md)
+
+| Interactive case | Decision and methods |
+| :--- | :--- |
+| [01　Last-mile automation](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#delivery) | Compare fleet capacity, operating cost, discounted cash flow and the maximum affordable handoff fee. |
+| [02　Warehouse selection](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#warehouse) | Normalize two bids, stress-test peak throughput and calculate a margin-preserving quote. |
+| [03　Commercial pipeline](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#pipeline) | Rank 48 opportunities by expected contribution and test how stale deals affect the outlook. |
+| [04　Inventory assurance](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#audit) | Balance error detection, confidence and counting hours. Distinguish random checks from targeted inspections. |
+
+### Experience behind the models
+
+- **Fulfillment design.** I contributed to apparel warehousing and store replenishment proposals and studied the feasibility of autonomous retail delivery.
+- **Field operations.** I investigated navigation friction, SKU placement and stock counts during warehouse launches. These observations shape the constraints I test in financial models.
+- **Commercial research.** I worked on consumer goods analysis and a business support assistant. My public examples cover segment selection, evidence review, opportunity prioritization and KPI definitions.
+
+> The interactive models are independent reconstructions with fictional inputs. They contain no client records, internal documents, commercial quotes or claims of realized savings.
 
 ## The Coffee Notebook　·　Commercial analytics
 
