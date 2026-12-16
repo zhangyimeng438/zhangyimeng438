@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250" role="img" aria-label="Yimeng Zhang · Business and Data Analytics">
+<defs><linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#101e38"/><stop offset="1" stop-color="#103d50"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.4" fill="#9ee9dd" opacity=".28"/></pattern></defs>
+<rect width="1120" height="250" rx="20" fill="url(#bg)"/>
+<rect x="590" width="530" height="250" fill="url(#dots)"/>
+<g font-family="Arial, sans-serif"><text x="55" y="66" fill="#87efda" font-weight="bold" letter-spacing="4" font-size="18">BUSINESS &amp; DATA ANALYTICS</text>
+<text x="51" y="144" font-size="72" font-weight="bold" fill="#f8fafc" letter-spacing="-2">Yimeng Zhang</text>
+<text x="55" y="198" font-size="24" fill="#bed4e7">Market Research　 /　 AI Agents　 /　 Dashboards</text></g>
+<rect x="680" y="169" width="22" height="42" rx="5" fill="#72dbc9" opacity=".18"/><rect x="725" y="143" width="22" height="68" rx="5" fill="#72dbc9" opacity=".18"/><rect x="770" y="153" width="22" height="58" rx="5" fill="#72dbc9" opacity=".18"/><rect x="815" y="109" width="22" height="102" rx="5" fill="#72dbc9" opacity=".18"/><rect x="860" y="126" width="22" height="85" rx="5" fill="#72dbc9" opacity=".18"/><rect x="905" y="100" width="22" height="111" rx="5" fill="#72dbc9" opacity=".18"/><rect x="950" y="66" width="22" height="145" rx="5" fill="#72dbc9" opacity=".18"/><rect x="995" y="82" width="22" height="129" rx="5" fill="#72dbc9" opacity=".18"/><rect x="1040" y="46" width="22" height="165" rx="5" fill="#72dbc9" opacity=".18"/>
+<path d="M645 183 Q700 94 757 122 T871 88 T990 66 L1051 36" fill="none" stroke="#83f1d6" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1051" cy="36" r="18" fill="#ffd399" opacity=".18"/><circle cx="1051" cy="36" r="8" fill="#ffd399"/></svg>
