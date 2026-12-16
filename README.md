@@ -2,42 +2,48 @@
 
 ### Hi, I’m Gamila ♡
 
-I work in **business and data analytics**. I build market research agents, organize information in multidimensional tables and design AI dashboards. My favorite questions start with a surprise in the numbers.
+I work in **business and data analytics**. I build market research agents, multidimensional tables and AI dashboards. I’m especially interested in the point where growth and profitability diverge.
 
-## ☕ The Coffee Notebook
+## The Coffee Notebook　·　Commercial analytics
 
-**How can a café sell more cups and earn less revenue?** In my fictional café, weekly sales rose from 450 to 462 cups, yet revenue fell by ¥126. The lower-priced Americano accounted for a larger share of sales. I built four connected tools to explore the numbers and decide what to test next.
+**Sales rose by ¥13,530. Why did contribution fall by ¥26?** In the final four weeks of this simulated case, volume added ¥12,671. A shift in sales mix and deeper discounts together cost ¥14,035. Other cost and fee effects offset most of the remaining gap.
 
-[**♡ Open my interactive portfolio →**](https://zhangyimeng438.github.io/zhangyimeng438/)
+[**Explore the interactive dashboard →**](https://zhangyimeng438.github.io/zhangyimeng438/)
 
-| Project | What you can explore |
+| Decision | Analysis |
 | :--- | :--- |
-| [🌷 Market research agent](https://zhangyimeng438.github.io/zhangyimeng438/#research) | Search customer comments and menus for evidence of demand for a smaller latte. Trace findings back to individual records. |
-| [🍓 Competitor price monitor](https://zhangyimeng438.github.io/zhangyimeng438/#prices) | Compare three brands by price per 100 ml, exclude coupons and adjust price-drop alerts. |
-| [🎀 Sales dashboard](https://zhangyimeng438.github.io/zhangyimeng438/#sales) | Filter four weeks of sales by product and channel. Separate the effects of volume and product mix on revenue. |
-| [💌 Consumer insights report](https://zhangyimeng438.github.io/zhangyimeng438/#voices) | Compare in-store and pickup reviews, inspect low ratings and design a follow-up experiment. |
+| [01　Where did growth come from?](https://zhangyimeng438.github.io/zhangyimeng438/#sales) | Compare 12 stores across 104 weeks. Reconcile six profit drivers and drill into city, store, channel and product. |
+| [02　Should we reduce coupons?](https://zhangyimeng438.github.io/zhangyimeng438/#scenario) | Stress-test 49 scenarios against break-even volume loss, including delivery commission and setup costs. |
+| [03　Should we match a competitor?](https://zhangyimeng438.github.io/zhangyimeng438/#prices) | Track six brands over 26 weeks. Separate list prices from promotions and normalize by serving size. |
+| [04　Should we scale a pickup experiment?](https://zhangyimeng438.github.io/zhangyimeng438/#voices) | Evaluate 4,800 randomized customers. Compare 28-day repeat purchase with contribution after intervention costs. |
+| [05　What evidence supports a decision?](https://zhangyimeng438.github.io/zhangyimeng438/#research) | Route questions to sales, trial and menu calculations. Inspect source records and assumptions. |
 
-> All examples use synthetic data created for this portfolio. My workplace projects remain private.
+### A decision I would hold back
+
+The simulated notification test lifted repeat purchase by **4.89 percentage points** (95% CI 2.18 to 7.60). Net contribution increased by an estimated **¥0.39 per assigned customer**, with a 95% interval from **−¥0.07 to ¥0.85**. I would test a lower-cost notification before committing to a rollout.
+
+> Independent portfolio case. All observations are synthetic. My workplace data, systems and documents remain private.
 
 <details>
-<summary><b>Behind the numbers · data and methods</b></summary>
+<summary><b>Reproduce the analysis and audit the results</b></summary>
 
-The [portfolio source](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/index.html) contains 16 weekly sales records, six menu comparisons and 12 fictional reviews. Download the [project ZIP](https://github.com/zhangyimeng438/zhangyimeng438/archive/refs/heads/main.zip), extract it and open <code>index.html</code> to explore offline.
+[Download the files](https://github.com/zhangyimeng438/zhangyimeng438/archive/refs/heads/main.zip), extract the folder and open <code>index.html</code>. The dashboard runs offline. Export filtered records from each quantitative view.
 
-- **Revenue bridge.** Twelve extra cups at the prior average add ¥227.04. A shift toward Americanos subtracts ¥353.04 at current volume. Unit prices are fixed. The net change is −¥126.
-- **Competitive pricing.** Compare equal volumes and check promotion terms. Two menu snapshots cannot reveal a long-term trend.
-- **Customer feedback.** Three of six pickup reviews mention delays and rate the experience two stars or lower. This suggests a pickup timing experiment. The sample is too small to estimate churn.
+- <code>model.js</code> generates 18,720 weekly store × channel × drink rows with a fixed seed. The scenario includes higher delivery discounts, channel shifts and an oat cost shock. Weeks run from January 1, 2024 through December 28, 2025.
+- Contribution excludes fixed overhead. The bridge applies volume, mix, list price, discount, cost and fee changes sequentially. It reconciles an accounting change without identifying causal effects.
+- <code>node checks.cjs</code> checks 736 segment reconciliations across four end dates, four window lengths and two comparison methods.
+- The customer experiment, 780 menu observations and 18 qualitative records are separate synthetic samples. The trial uses customer-level randomization, full follow-up and unpooled normal intervals. Store cuts are exploratory.
 
 </details>
 
 <details>
-<summary><b>Local AI</b></summary>
+<summary><b>Research desk and optional AI synthesis</b></summary>
 
-The browser demo uses keyword retrieval and explicit evidence rules. For optional AI synthesis, run the following from the extracted project folder with Python 3 and a running local Ollama instance. Replace MODEL_NAME with an installed model.
+The browser uses deterministic routing, calculations and keyword retrieval. For optional language-model synthesis of the 18 review and menu records, run these commands in the extracted folder with Python 3. The second command requires a running local Ollama instance and an installed model.
 
 <pre>python3 agent.py "smaller oat latte"
 python3 agent.py "smaller oat latte" --model MODEL_NAME</pre>
 
-The first command retrieves up to six records from <code>evidence.json</code>. The second asks the local model to draft findings, a limitation and a test. The script checks citation IDs against retrieved records. Review the source text to verify each claim.
+The script checks citation IDs against retrieved records. Inspect the quoted evidence to verify factual support. The model has no access to workplace data.
 
 </details>
