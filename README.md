@@ -1,6 +1,6 @@
-![Yimeng Zhang · Business and Data Analytics](https://raw.githubusercontent.com/zhangyimeng438/zhangyimeng438/main/banner.svg)
+![Gamila Zhang · Business and Data Analytics](https://raw.githubusercontent.com/zhangyimeng438/zhangyimeng438/main/banner.svg)
 
-### Hi, I’m Yimeng ♡
+### Hi, I’m Gamila ♡
 
 I work in **business and data analytics**. I build market research agents, organize information in multidimensional tables and design AI dashboards. My favorite questions start with a surprise in the numbers.
 
