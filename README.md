@@ -1,23 +1,43 @@
-![Yimeng Zhang · Business & Data Analytics](./banner.svg)
+![Yimeng Zhang · Business and Data Analytics](https://raw.githubusercontent.com/zhangyimeng438/zhangyimeng438/main/banner.svg)
 
-你好，我是 **Yimeng**，专注于**商业分析与数据分析**。我喜欢从一个具体的业务问题出发，把零散的市场信息整理成可以比较的数据，再用看板呈现值得追踪的变化。
+### Hi, I’m Yimeng ♡
 
-### 我做过的工具
+I work in **business and data analytics**. I build market research agents, organize information in multidimensional tables and design AI dashboards. My favorite questions start with a surprise in the numbers.
 
-| 方向 | 我关注的问题 |
+## ☕ The Coffee Notebook
+
+**How can a café sell more cups and earn less revenue?** In my fictional café, weekly sales rose from 450 to 462 cups, yet revenue fell by ¥126. The lower-priced Americano accounted for a larger share of sales. I built four connected tools to explore the numbers and decide what to test next.
+
+[**♡ Open my interactive portfolio →**](https://zhangyimeng438.github.io/zhangyimeng438/)
+
+| Project | What you can explore |
 | :--- | :--- |
-| **市场研究 Agent** | 不同来源对同一市场的判断有何差异？能否追溯到原始证据？ |
-| **多维表格** | 如何把品牌、产品、价格和时间关联起来，方便持续更新和横向比较？ |
-| **AI 数字化看板** | 当关键指标发生变化，怎样快速找到影响最大的产品或渠道？ |
+| [🌷 Market research agent](https://zhangyimeng438.github.io/zhangyimeng438/#research) | Search customer comments and menus for evidence of demand for a smaller latte. Trace findings back to individual records. |
+| [🍓 Competitor price monitor](https://zhangyimeng438.github.io/zhangyimeng438/#prices) | Compare three brands by price per 100 ml, exclude coupons and adjust price-drop alerts. |
+| [🎀 Sales dashboard](https://zhangyimeng438.github.io/zhangyimeng438/#sales) | Filter four weeks of sales by product and channel. Separate the effects of volume and product mix on revenue. |
+| [💌 Consumer insights report](https://zhangyimeng438.github.io/zhangyimeng438/#voices) | Compare in-store and pickup reviews, inspect low ratings and design a follow-up experiment. |
 
-### 分析小记  ·  平均售价下降，是谁降价了？
+> All examples use synthetic data created for this portfolio. My workplace projects remain private.
 
-假设一家店只卖两款咖啡。美式 15 元，拿铁 25 元。上周两款各卖 50 杯，这周美式卖了 80 杯，拿铁卖了 20 杯。
+<details>
+<summary><b>Behind the numbers · data and methods</b></summary>
 
-> 两款咖啡都没降价，平均售价却从 **20 元** 降到了 **17 元**。原因是价格较低的美式销量占比从 50% 升到了 80%。
+The [portfolio source](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/index.html) contains 16 weekly sales records, six menu comparisons and 12 fictional reviews. Download the [project ZIP](https://github.com/zhangyimeng438/zhangyimeng438/archive/refs/heads/main.zip), extract it and open <code>index.html</code> to explore offline.
 
-所以，看到均价下降时，我会先把**单品价格**和**销量结构**分开看。如果做成看板，我会把均价趋势和各款销量占比放在一起，方便判断变化来自哪里。
+- **Revenue bridge.** Twelve extra cups at the prior average add ¥227.04. A shift toward Americanos subtracts ¥353.04 at current volume. Unit prices are fixed. The net change is −¥126.
+- **Competitive pricing.** Compare equal volumes and check promotion terms. Two menu snapshots cannot reveal a long-term trend.
+- **Customer feedback.** Three of six pickup reviews mention delays and rate the experience two stars or lower. This suggests a pickup timing experiment. The sample is too small to estimate churn.
 
----
+</details>
 
-<sub>工作项目仅在公司内部使用。上面的咖啡案例使用虚构数据，后续会在这里分享基于公开或模拟数据的个人作品。</sub>
+<details>
+<summary><b>Local AI</b></summary>
+
+The browser demo uses keyword retrieval and explicit evidence rules. For optional AI synthesis, run the following from the extracted project folder with Python 3 and a running local Ollama instance. Replace MODEL_NAME with an installed model.
+
+<pre>python3 agent.py "smaller oat latte"
+python3 agent.py "smaller oat latte" --model MODEL_NAME</pre>
+
+The first command retrieves up to six records from <code>evidence.json</code>. The second asks the local model to draft findings, a limitation and a test. The script checks citation IDs against retrieved records. Review the source text to verify each claim.
+
+</details>

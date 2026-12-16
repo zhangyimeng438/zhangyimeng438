@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yimeng Zhang • The Coffee Notebook</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 16px 60px;max-width:1010px;background:#fff9fa;color:#492c40;font:16px/1.6 system-ui}img{width:100%}a{color:#95375e}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin:20px 0}nav a,button,select,input{font:inherit;color:inherit;border:1px solid #e8c4cf;border-radius:18px;padding:6px 14px;background:white;text-decoration:none;max-width:100%}button,nav a:hover,nav a.on{background:#853456;color:white;cursor:pointer}article,.card{display:block;border:1px solid #efd4de;border-radius:22px;padding:clamp(16px,3vw,32px);background:white}h1,h2,h3{font-family:Georgia,serif;line-height:1.2;margin:14px 0}h1{font-size:clamp(30px,5vw,46px)}h2{font-size:26px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.card{text-decoration:none;background:#fff4f7;padding:18px;color:inherit}a.card:hover{border-color:#a04263}small,footer{color:#795367;font-size:14px}.label{font-size:13px;letter-spacing:2px;color:#96395c;font-weight:700}strong{display:block;font-size:26px}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:9px;border-bottom:1px solid #efd4de}th{background:#fff1f5}.wrap{overflow:auto;margin:16px 0}aside{border-left:4px solid #db789d;padding:12px;background:#fff5f7;margin:20px 0}footer{padding-top:20px}.bar{height:16px;background:#db789d;border-radius:10px}.track{background:#f9e9ef;border-radius:10px;min-width:95px}details{padding:10px 0}summary{cursor:pointer;font-weight:bold}
+</style>
+<header><a href="#home"><img src="banner.svg" alt="Yimeng Zhang • Business and Data Analytics"></a></header>
+<nav></nav><article></article><footer>♡ All brands, observations and customer comments in this notebook are fictional. Prices in CNY. No employer data. · <a href="https://github.com/zhangyimeng438/zhangyimeng438">Source &amp; methodology</a></footer>
+<script>
+const pages=['home','research','prices','sales','voices'],names=['Portfolio','Research agent','Price monitor','Sales dashboard','Consumer insights']
+const prompts=['','Is there a case for a smaller oat latte?','Which competing offers deserve a closer look?','Why did revenue change?','What gets in the way of a repeat visit?']
+const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>'¥'+fmt(n),pct=n=>fmt(100*n)+'%',sum=(a,f)=>a.reduce((s,r)=>s+f(r),0)
+const grid=a=>'<div class="grid">'+a.map(([k,v])=>'<div class="card">'+k+'<strong>'+v+'</strong></div>').join('')+'</div>'
+const table=(heads,rows)=>'<div class="wrap"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const select=(id,title,items)=>'<label>'+title+' <select id="'+id+'">'+items.map(i=>'<option>'+i+'</option>').join('')+'</select></label>'
+const bar=n=>'<div class="track"><div class="bar" style="width:'+100*n+'%"></div></div>'
+const offers=[['Mallow','Oat latte',300,24,22,'Listed'],['Clover','Oat latte',360,26,23,'Coupon'],['Peach','Oat latte',240,19,19,'Listed'],['Mallow','Americano',300,16,15,'Listed'],['Clover','Americano',360,18,18,'Listed'],['Peach','Americano',240,13,11,'Coupon']]
+const comments=[
+['Store','Size',4,'I like the oat latte but wish it came in a smaller cup.'],
+['Pickup','Wait',2,'I waited twelve minutes after the app said ready.'],
+['Store','Price',2,'The extra charge for oat milk adds up.'],
+['Pickup','Wait',1,'My train arrived before my order did.'],
+['Store','Taste',5,'The oat milk and espresso balance beautifully.'],
+['Pickup','Size',5,'The large latte lasts my whole commute.'],
+['Pickup','Price',3,'I order the latte when there is a coupon.'],
+['Store','Size',3,'A smaller afternoon coffee would suit me.'],
+['Pickup','Wait',2,'The pickup shelf was empty at the promised time.'],
+['Store','Taste',2,'Too sweet for me even with less syrup.'],
+['Store','Wait',4,'The line moved quickly today.'],
+['Pickup','Taste',5,'My americano still tasted fresh at the office.']]
+const sales=[]
+;['Store','Pickup'].forEach((c,i)=>['Americano','Oat latte'].forEach((p,j)=>[0,1,2,3].forEach(w=>{
+const units=[[120,128,144,168],[100,108,102,84],[80,90,110,132],[90,100,94,78]][2*i+j][w]
+sales.push({c,p,w,units,price:j?24:15,cost:j?10:5})})))
+const evidence=[...comments.map(([c,t,r,q],i)=>['R'+(i+1),c+' review · '+t+' · '+r+'/5',q]),...offers.map(([b,p,v,a,z,k],i)=>['P'+(i+1),b+' menu · '+k,p+' '+v+' ml moved from '+money(a)+' to '+money(z)+'.'])]
+function research(q){
+const words=[...new Set(q.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(w=>w.length>2&&!['the','for','and','are','there','what','case','does','why','how'].includes(w))
+return evidence.map(([id,src,quote])=>({id,src,quote,score:sum(words,w=>Number((src+' '+quote).toLowerCase().includes(w)))})).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,6)}
+function brief(){
+let matches=research($('#query').value),ids=matches.map(r=>r.id),notes=[]
+if(ids.includes('R1')&&ids.includes('P3'))notes.push('R1 asks for a smaller cup. Peach already lists a 240 ml option at ¥19 (P3). Test a smaller size alongside the regular cup and track contribution per visitor. One request cannot establish demand.')
+if(ids.includes('R6'))notes.push('R6 values a large portion. Keep the larger size available during any test.')
+if(ids.includes('P2'))notes.push('Clover’s offer requires a coupon (P2). Verify eligibility before comparing it with a list price.')
+if(ids.includes('R2')&&ids.includes('R9'))notes.push('R2 and R9 both mention readiness. Compare promised and actual pickup times before changing staffing.')
+$('#result').innerHTML='<h2>Evidence brief</h2><aside>'+(notes.join('<br>')||(matches.length?'Relevant records found. No predefined conclusion fits these records. Review the quotes below.':'No matching evidence. Try “pickup wait” or “oat latte”.'))+'</aside>'+table(['ID','Source','Observation'],matches.map(r=>[r.id,r.src,r.quote]))}
+function prices(){
+let rows=offers.filter(r=>r[1]===$('#drink').value&&($('#kind').value==='All offers'||r[5]==='Listed')).map(r=>[...r,r[4]*100/r[2],r[4]/r[3]-1]).sort((a,b)=>a[6]-b[6])
+let limit=Number($('#limit').value)/100
+$('#result').innerHTML=grid([['Lowest per 100 ml',money(rows[0][6])],['Offers compared',rows.length],['Drop alerts',rows.filter(r=>r[7]<=-limit+1e-9).length]])+table(['Brand','ml','Prior','Now','Per 100 ml','Change','Type'],rows.map(([b,p,v,a,z,k,u,d])=>[b,v,money(a),money(z),money(u),pct(d)+(d<=-limit+1e-9?' ↓ alert':''),k]))+'<aside>'+rows[0][0]+' has the lowest price per 100 ml in this view. '+(rows[0][5]==='Coupon'?'Confirm coupon duration and redemption limits before matching it.':'Check cup size and recipe before treating this as a direct substitute.')+'</aside>'}
+function metrics(w,c,p){
+let a=sales.filter(r=>r.w===w&&(c==='All'||r.c===c)&&(p==='All'||r.p===p)),n=sum(a,r=>r.units),rev=sum(a,r=>r.units*r.price)
+return {n,rev,avg:rev/n,margin:1-sum(a,r=>r.units*r.cost)/rev,share:sum(a,r=>r.p==='Americano'?r.units:0)/n}}
+function dashboard(){
+const a=[0,1,2,3].map(w=>metrics(w,$('#channel').value,$('#product').value)),i=$('#week').selectedIndex+1,x=a[i-1],y=a[i],vol=(y.n-x.n)*x.avg,mix=y.n*(y.avg-x.avg),max=Math.max(...a.map(r=>r.rev))
+$('#result').innerHTML=grid([['Revenue',money(y.rev)],['Cups sold',y.n],['Average price',money(y.avg)],['Gross margin',pct(y.margin)],['Americano share',pct(y.share)],['Weekly revenue change',pct(y.rev/x.rev-1)]])+'<h2>Weekly revenue</h2>'+table(['Week','Sales','Cups','Avg. price','Revenue'],a.map((r,w)=>['W'+(w+1)+(w===i?' ♡':''),bar(r.rev/max),r.n,money(r.avg),money(r.rev)]))+'<aside>W'+(i+1)+' vs W'+i+' · Revenue changed by '+money(y.rev-x.rev)+'. Volume contributed '+money(vol)+' and product mix contributed '+money(mix)+'. Unit prices stayed fixed.'+(mix<-.01?' Check whether customers switched drinks or whether the customer mix changed. Aggregate sales cannot distinguish the two.':'')+'</aside><details><summary>How the bridge works</summary>Volume = change in cups × prior average price. Mix = current cups × change in average price. Gross margin deducts ingredient costs only. Each week covers seven days.</details>'}
+function voices(){
+const a=comments.filter(r=>$('#segment').value==='All'||r[0]===$('#segment').value),topics=[...new Set(a.map(r=>r[1]))].map(t=>{let b=a.filter(r=>r[1]===t);return [t,b.length,b.filter(r=>r[2]<=2).length,b]}).sort((a,b)=>b[2]-a[2]||b[1]-a[1])
+let top=topics.filter(t=>t[2]===topics[0][2]).map(t=>t[0])
+$('#result').innerHTML=grid([['Reviews',a.length],['Mean rating',fmt(sum(a,r=>r[2])/a.length)+' / 5'],['Rated 1–2',pct(a.filter(r=>r[2]<=2).length/a.length)]])+table(['Primary theme','Mentions','Share','Low ratings'],topics.map(([t,n,l])=>[t,n,pct(n/a.length),l]))+'<aside>Most low ratings by count · '+top.join(' and ')+'. '+(top.includes('Wait')?'Pilot a ready notification triggered at handoff to the pickup shelf. Compare late pickups and repeat orders with a control group.':'Interview customers about the oat surcharge and sweetness separately before testing changes.')+'</aside><h2>Read the evidence</h2>'+table(['ID','Rating','Comment'],a.map(r=>['R'+(comments.indexOf(r)+1),r[2],r[3]]))+'<small>One manually assigned theme per review. This small illustrative sample cannot estimate churn or represent the wider market.</small>'}
+function render(){
+let i=Math.max(0,pages.indexOf(location.hash.slice(1)))
+$('nav').innerHTML=names.map((n,j)=>'<a class="'+(i===j?'on':'')+'" href="#'+pages[j]+'">'+n+'</a>').join('')
+let views=[
+'<p>I’m Yimeng. I build market research agents, multidimensional tables and AI dashboards. This is my independent analytics portfolio.</p><aside>Should a fictional café introduce a smaller oat latte? Start with customer requests, compare competitor prices and check the economics before running a pilot.</aside><div class="grid">'+names.slice(1).map((n,j)=>'<a class="card" href="#'+pages[j+1]+'"><span class="label">0'+(j+1)+'　♡</span><h2>'+n+' ↗</h2>'+prompts[j+1]+'</a>').join('')+'</div><h2>My recommendation</h2><p>Keep the regular cup and test a smaller option at a limited number of stores. Randomize comparable stores into test and control groups. Track gross profit per visitor and full-size sales to detect substitution. Collect footfall and small-cup costs first. The current data cannot establish profitability.</p>',
+'<p>Search 12 reviews and six menu records. This offline demo ranks keyword matches and applies evidence rules. For optional local AI synthesis, see <a href="https://github.com/zhangyimeng438/zhangyimeng438#readme">the guide</a>.</p><form class="row"><input id="query" aria-label="Research question" size="40" value="smaller oat latte"><button>Build brief</button></form>',
+'<p>Compare two weekly menu snapshots for the same drink. Alerts use the percentage drop from the prior offer.</p><div class="row">'+select('drink','Drink',['Oat latte','Americano'])+select('kind','Scope',['All offers','Listed only'])+select('limit','Drop threshold (%)',[5,10,15])+'</div>',
+'<p>Explore four weeks of sales. Choose a week to compare with the previous one.</p><div class="row">'+select('week','Week',['W2','W3','W4'])+select('channel','Channel',['All','Store','Pickup'])+select('product','Product',['All','Oat latte','Americano'])+'</div>',
+'<p>Examine low ratings as potential friction. Actual repeat behavior is unobserved.</p>'+select('segment','Channel',['All','Pickup','Store'])]
+$('article').innerHTML='<span class="label">THE COFFEE NOTEBOOK　/　'+(i?'0'+i:'PORTFOLIO')+'</span><h1>'+(i?prompts[i]:'Coffee, data & tiny experiments')+'</h1>'+views[i]+'<section id="result"></section>'
+if(i){
+if(i===3)$('#week').selectedIndex=2
+let run=[null,brief,prices,dashboard,voices][i]
+document.querySelectorAll('select').forEach(s=>s.onchange=run)
+if(i===1)$('form').onsubmit=e=>{e.preventDefault();run()}
+run()}
+}
+window.onhashchange=render
+render()
+</script></html>

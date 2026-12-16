@@ -1,10 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250" role="img" aria-label="Yimeng Zhang · Business and Data Analytics">
-<defs><linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#101e38"/><stop offset="1" stop-color="#103d50"/></linearGradient><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.4" fill="#9ee9dd" opacity=".28"/></pattern></defs>
-<rect width="1120" height="250" rx="20" fill="url(#bg)"/>
-<rect x="590" width="530" height="250" fill="url(#dots)"/>
-<g font-family="Arial, sans-serif"><text x="55" y="66" fill="#87efda" font-weight="bold" letter-spacing="4" font-size="18">BUSINESS &amp; DATA ANALYTICS</text>
-<text x="51" y="144" font-size="72" font-weight="bold" fill="#f8fafc" letter-spacing="-2">Yimeng Zhang</text>
-<text x="55" y="198" font-size="24" fill="#bed4e7">Market Research　 /　 AI Agents　 /　 Dashboards</text></g>
-<rect x="680" y="169" width="22" height="42" rx="5" fill="#72dbc9" opacity=".18"/><rect x="725" y="143" width="22" height="68" rx="5" fill="#72dbc9" opacity=".18"/><rect x="770" y="153" width="22" height="58" rx="5" fill="#72dbc9" opacity=".18"/><rect x="815" y="109" width="22" height="102" rx="5" fill="#72dbc9" opacity=".18"/><rect x="860" y="126" width="22" height="85" rx="5" fill="#72dbc9" opacity=".18"/><rect x="905" y="100" width="22" height="111" rx="5" fill="#72dbc9" opacity=".18"/><rect x="950" y="66" width="22" height="145" rx="5" fill="#72dbc9" opacity=".18"/><rect x="995" y="82" width="22" height="129" rx="5" fill="#72dbc9" opacity=".18"/><rect x="1040" y="46" width="22" height="165" rx="5" fill="#72dbc9" opacity=".18"/>
-<path d="M645 183 Q700 94 757 122 T871 88 T990 66 L1051 36" fill="none" stroke="#83f1d6" stroke-width="5" stroke-linecap="round"/>
-<circle cx="1051" cy="36" r="18" fill="#ffd399" opacity=".18"/><circle cx="1051" cy="36" r="8" fill="#ffd399"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 284" width="1080" height="284">
+<title>Yimeng Zhang • Business and Data Analytics</title>
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#efb6c7" opacity=".35"/></pattern>
+<g id="star"><path d="M0 -16Q1 -2 13 0Q1 2 0 16Q-2 1 -13 0Q-1 -2 0 -16Z" fill="#ffe593" stroke="#743951" stroke-width="3"/></g>
+</defs>
+<rect width="1080" height="284" rx="30" fill="#ffebf1"/><rect width="1080" height="284" rx="30" fill="url(#grid)"/>
+<g fill="#69344c">
+<text x="65" y="66" font-family="Verdana,sans-serif" font-size="19" letter-spacing="4" font-weight="bold">BUSINESS &amp; DATA ANALYTICS</text>
+<path d="M69 180Q296 155 565 178" stroke="#ffabc5" stroke-width="12" fill="none" stroke-linecap="round"/>
+<text x="59" y="153" font-family="Georgia,serif" font-size="85" font-style="italic" font-weight="bold">Yimeng Zhang</text>
+<text x="65" y="232" font-family="Verdana,sans-serif" font-size="23">Market research　♡　AI agents　♡　Dashboards</text></g>
+<g stroke="#69344c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="861" cy="244" rx="173" ry="11" fill="#f7c7d8" stroke="none"/>
+<path d="M804 197Q746 142 809 96C774 7 842 6 852 83L888 84C920 0 970 30 928 103Q977 167 914 202L925 237H793Z" fill="#fffbf6"/>
+<path d="M820 62l9 21M919 64l-11 21" stroke="#ffb2c8" stroke-width="12"/>
+<path d="M838 126v5M898 126v5" stroke-width="9"/>
+<path d="M856 139q6 10 12 0q6 10 12 0" fill="none" stroke-width="4"/>
+<path d="M812 144l11 1M912 145l11 -1" stroke="#ff9eba" stroke-width="10"/>
+<path d="M725 165Q722 155 732 155H874Q883 155 885 166L903 232H745Z" fill="#ffabc5"/>
+<rect x="741" y="231" width="207" height="12" rx="6" fill="#fff6ee"/>
+<path d="M812 211C777 191 805 176 812 191C823 174 848 192 812 211" fill="#fff8eb" stroke-width="3"/>
+<path d="M967 197q48 -12 23 20l-22 5M939 186h39l-6 53h-29Z" fill="#fce197"/>
+<path d="M954 173q-12 -10 0 -18t0 -16" fill="none" stroke-width="3"/>
+<path d="M667 145v-24m22 24V97m22 48v-33m22 33V76" stroke="#c9668b" stroke-width="11"/>
+</g><use href="#star" x="749" y="46"/><use href="#star" x="990" y="100"/><use href="#star" x="640" y="152"/>
+</svg>
