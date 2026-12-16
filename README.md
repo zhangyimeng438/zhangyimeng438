@@ -4,6 +4,22 @@
 
 I work in **commercial analytics and consumer goods supply chains**. My experience spans frontline delivery and warehouse operations, apparel fulfillment proposals, market research and business support. I build research assistants, multidimensional tables and dashboards to help teams evaluate commercial decisions.
 
+### Professional timeline
+
+| Period | My work | Related portfolio example |
+| :--- | :--- | :--- |
+| Jan – Sep 2026 | **Consumer goods analytics** at SF Group, working with the SF DHL supply chain team. I screened apparel opportunities, evaluated warehouse alternatives and supported key-account plans. | [Opportunity prioritization](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#pipeline) |
+| Jul – Dec 2025 | **Supply chain solutions** at SF Group. I rotated through delivery and warehousing, investigated stock-count discrepancies and studied store delivery options. | [Inventory assurance](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#audit) |
+| Sep – Nov 2024 | **Smart city planning internship.** I catalogued 599 smart-park standards by source, status and issuing body, and prepared annotated maps. | [Evidence review workflow](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/PLAYBOOK.md) |
+
+### Public project activity　·　December 2026
+
+- **Store replenishment** · [Run the SQL case and Python checks](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/check_replenishment.py) to see how late receipts affect stockout risk.
+- **Supply Chain Decision Lab** · [Compare four operational decisions](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html) and [review the assumptions](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/skills/supply-chain-review/SKILL.md).
+- **The Coffee Notebook** · [Explore the dashboard](https://zhangyimeng438.github.io/zhangyimeng438/) and [audit the contribution bridge](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/checks.cjs).
+
+[View the dated GitHub commit history →](https://github.com/zhangyimeng438/zhangyimeng438/commits/main/)
+
 ## Supply Chain Decision Lab　♡
 
 **Can one extra case change a fleet investment decision?** At 240 cases a day, the staffed route wins in this simulation. At 241, a second vehicle enters the calculation. Before approving automation, I would ask for the price of outsourcing that extra case.
@@ -17,11 +33,20 @@ I work in **commercial analytics and consumer goods supply chains**. My experien
 | [03　Commercial pipeline](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#pipeline) | Rank 48 opportunities by expected contribution and test how stale deals affect the outlook. |
 | [04　Inventory assurance](https://zhangyimeng438.github.io/zhangyimeng438/logistics.html#audit) | Balance error detection, confidence and counting hours. Distinguish random checks from targeted inspections. |
 
-### Experience behind the models
+### Store replenishment　·　SQL + Python
 
-- **Fulfillment design.** I contributed to apparel warehousing and store replenishment proposals and studied the feasibility of autonomous retail delivery.
-- **Field operations.** I investigated navigation friction, SKU placement and stock counts during warehouse launches. These observations shape the constraints I test in financial models.
-- **Commercial research.** I worked on consumer goods analysis and a business support assistant. My public examples cover segment selection, evidence review, opportunity prioritization and KPI definitions.
+**Can a store run out even when enough stock is on the way?** In this synthetic case, the East store has seven pairs on hand and sells five per available day. A shipment of 24 arrives on day four. The first shortage occurs on day two. Covering the eight-pair gap through day three takes **12 pairs in two full cases**. I would first check whether the existing shipment can arrive sooner.
+
+[Read the SQL](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/replenishment.sql)　 [Inspect the Python checks](https://github.com/zhangyimeng438/zhangyimeng438/blob/main/check_replenishment.py)
+
+<details>
+<summary>How the replenishment rules work</summary>
+
+Run <code>python3 check_replenishment.py</code> from the extracted repository. The script uses an in-memory SQLite database. It distinguishes zero sales with stock from zero sales without stock, checks receipt timing and rounds the largest projected deficit up to a whole case. The suggested quantity assumes it can arrive before the first shortage. Verify transfer feasibility before ordering.
+
+Demand uses a seven-day window and excludes days without stock. Fewer than three days of availability or an incomplete week triggers manual review. The short window cannot capture promotions or seasonality.
+
+</details>
 
 > The interactive models are independent reconstructions with fictional inputs. They contain no client records, internal documents, commercial quotes or claims of realized savings.
 
